@@ -8,18 +8,18 @@
 - [О группе](https://purrrock.github.io/about/): участники, альбомы, частые вопросы
 
 ## Альбомы
-- [Ультрафиолетовый альбом (2026)](https://purrrock.github.io/albums/ultrafiolet/): Альбом наполняется.
+- [Ультра - фиолетовый альбом (2026)](https://purrrock.github.io/albums/ultrafiolet/): Альбом странных песен
 - [Диорама (2025)](https://purrrock.github.io/albums/diorama/): Каждая песня — это диорама, где коты наблюдают за драмами людей и вещей.
 - [Песни из шкафа (2025)](https://purrrock.github.io/albums/pesni-iz-shkafa/): Альбом забытых песен, ждавших своего часа. Меньше котов, больше боли, света и иронии.
 - [Hero Cats (2024)](https://purrrock.github.io/albums/hero-cats/): Песни о мире, увиденном глазами поющих котов. Коты лишь дают голос историям людей.
 
 ## Песни
-- [Утконосы](https://purrrock.github.io/lyrics/platypus.html) — Ультрафиолетовый альбом
-- [Ночная смена](https://purrrock.github.io/lyrics/smena.html) — Ультрафиолетовый альбом
-- [Ультрафиолетово](https://purrrock.github.io/lyrics/uv.html) — Ультрафиолетовый альбом
-- [Саранск, стоянка 5 минут](https://purrrock.github.io/lyrics/saransk.html) — Ультрафиолетовый альбом
-- [По Коту!](https://purrrock.github.io/lyrics/vsemkota.html) — Ультрафиолетовый альбом
-- [Портретист](https://purrrock.github.io/lyrics/portret.html) — Ультрафиолетовый альбом
+- [Утконосы](https://purrrock.github.io/lyrics/platypus.html) — Ультра - фиолетовый альбом
+- [Ночная смена](https://purrrock.github.io/lyrics/smena.html) — Ультра - фиолетовый альбом
+- [Ультрафиолетово](https://purrrock.github.io/lyrics/uv.html) — Ультра - фиолетовый альбом
+- [Саранск, стоянка 5 минут](https://purrrock.github.io/lyrics/saransk.html) — Ультра - фиолетовый альбом
+- [По Коту!](https://purrrock.github.io/lyrics/vsemkota.html) — Ультра - фиолетовый альбом
+- [Портретист](https://purrrock.github.io/lyrics/portret.html) — Ультра - фиолетовый альбом
 - [Ваянг](https://purrrock.github.io/lyrics/wayang.html) — Диорама
 - [Gata Murria](https://purrrock.github.io/lyrics/gata.html) — Диорама
 - [Дао тунца](https://purrrock.github.io/lyrics/dao.html) — Диорама
