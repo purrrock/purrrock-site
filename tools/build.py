@@ -10,7 +10,7 @@ shutil.copy(f'{B}/site.css',f'{OUT}/assets/css/site.css'); shutil.copy(f'{B}/sit
 def write(path,txt):
     p=OUT+path
     if p.endswith('/'): p+='index.html'
-    os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(txt)
+    os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8',newline='\n').write(txt)
 
 # ---------- images ----------
 def mk(name,widths=(1200,800,480)):
@@ -31,9 +31,9 @@ albums=[dict(a) for a in D['albums']]; AB={a['slug']:a for a in albums}
 def cap(s): return s
 pages={}; songs=[]
 for r in D['songs']:
-    a=AB[r['album']]; s=dict(slug=r['slug'],title=r['title'],desc=r['desc'],album=a,no=r['no'],genres=r['genres'],lyrics=r['lyrics'],mp3=os.path.exists(f'{MUSIC}/{r["slug"]}.mp3'),lang='ru',en=None,cover=r.get('cover'),youtube=r.get('youtube'),yt_date=r.get('youtube_date')); songs.append(s)
+    a=AB[r['album']]; s=dict(slug=r['slug'],title=r['title'],desc=r['desc'],album=a,no=r['no'],genres=r['genres'],lyrics=r['lyrics'],mp3=os.path.exists(f'{MUSIC}/{r["slug"]}.mp3'),lang='ru',en=None,cover=r.get('cover'),youtube=r.get('youtube'),yt_date=r.get('youtube_date'),lyrics_by=r.get('lyrics_by'),music_by=r.get('music_by')); songs.append(s)
     if r['en']:
-        e=r['en']; s['en']=dict(slug=e['slug'],title=e['title'],desc=f'English version of “{r["title"]}”.',album=a,no=r['no'],genres=r['genres'],lyrics=e['lyrics'],mp3=os.path.exists(f'{MUSIC}/{e["slug"]}.mp3'),lang='en',en=None,ru=s,cover=r.get('cover'),youtube=e.get('youtube'),yt_date=e.get('youtube_date'))
+        e=r['en']; s['en']=dict(slug=e['slug'],title=e['title'],desc=f'English version of “{r["title"]}”.',album=a,no=r['no'],genres=r['genres'],lyrics=e['lyrics'],mp3=os.path.exists(f'{MUSIC}/{e["slug"]}.mp3'),lang='en',en=None,ru=s,cover=r.get('cover'),youtube=e.get('youtube'),yt_date=e.get('youtube_date'),lyrics_by=e.get('lyrics_by'),music_by=e.get('music_by'))
 for s in songs:
     for x in [s]+([s['en']] if s['en'] else []):
         if x['lyrics']: pages[x['slug']]=x
@@ -96,7 +96,7 @@ def page(path,title,desc,body,lang='ru',og='/img/og-image.jpg',graph=None,alts=N
 <main id="main">
 {body}
 </main>
-<footer class="site-footer"><div class="wrap"><div><a class="logo" href="/">PurrRock</a><small>{t['foot']}</small><small>{t['authors']}: Vasil Litvin, Мария Протасова</small><small>© 2024–2026 PurrRock · <a href="mailto:{EMAIL}">{EMAIL}</a></small></div><ul>{soc}<li><a href="https://boosty.to/2kota" rel="noopener" target="_blank">Boosty</a></li></ul></div></footer>
+<footer class="site-footer"><div class="wrap"><div><a class="logo" href="/">PurrRock</a><small>{t['foot']}</small><small>© 2024–2026 PurrRock · <a href="mailto:{EMAIL}">{EMAIL}</a></small></div><ul>{soc}<li><a href="https://boosty.to/2kota" rel="noopener" target="_blank">Boosty</a></li></ul></div></footer>
 <script src="/assets/js/site.js" defer></script>
 </body>
 </html>'''
@@ -155,6 +155,10 @@ def tr(lang,ru,en): return ru if lang=='ru' else en
 def ytparse(v):
     if not v: return None
     m=re.search(r'(?:v=|youtu\.be/|embed/|shorts/)([\w-]{11})',v) or re.fullmatch(r'([\w-]{11})',v.strip()); return m.group(1) if m else None
+def persons(v): return [{"@type":"Person","name":n.strip()} for n in re.split(r'[;,]',v) if n.strip()] if v else []
+def credits(lb,mb,l):
+    p=([f'{tr(l,"Текст","Lyrics")}: {E(lb)}'] if lb else [])+([f'{tr(l,"Музыка","Music")}: {E(mb)}'] if mb else [])
+    return f'<p class="credits">{" · ".join(p)}</p>' if p else ''
 def yt_block(i,x,l):
     u=f'https://www.youtube.com/watch?v={i}'; t=E(x['title'])
     return f'''<h2 style="margin-top:40px">{tr(l,"Клип","Video")}</h2><a class="yt" href="{u}" data-id="{i}" data-t="{t}" rel="noopener" target="_blank"><img src="https://i.ytimg.com/vi/{i}/hqdefault.jpg" alt="{tr(l,"Клип на песню","Video for")} «{t}»" width="480" height="360" loading="lazy"><span class="yt-btn" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg></span></a><p class="muted" style="margin-top:10px"><a href="{u}" rel="noopener" target="_blank">{tr(l,"Открыть на YouTube","Open on YouTube")}</a></p>'''
@@ -173,17 +177,20 @@ for slug,x in pages.items():
     stan=''.join('<p>'+'<br>\n'.join(E(y.strip()) for y in st.split('\n'))+'</p>' for st in x['lyrics'])
     audio=(f'<audio controls preload="none" src="/music/{slug}.mp3"></audio>' if x['mp3'] else f'<p class="muted">{tr(l,"Аудио этой песни появится позже.","Audio for this song is coming later.")}</p>')
     langsw=f'<p class="lang muted">{tr(l,"Язык текста","Language")}: '+(f'<strong>{"RU" if l=="ru" else "EN"}</strong>'+(f' · <a href="{sp(pair)}" hreflang="{pair["lang"]}" lang="{pair["lang"]}">{"English version" if l=="ru" else "Русская версия"}</a>' if pair else ''))+'</p>'
+    lb=x.get('lyrics_by') or ru.get('lyrics_by'); mb=x.get('music_by') or ru.get('music_by'); cred=credits(lb,mb,l)
     pic=cover_for(x,a); ytid=ytparse(x.get('youtube')); ytb=yt_block(ytid,x,l) if ytid else ''
     pub=[s for s in songs if s['album'] is a and s['lyrics']]; i=pub.index(ru); pv=pub[i-1] if i>0 else None; nx=pub[i+1] if i<len(pub)-1 else None
     def tgt(s): return sp(s['en']) if l=='en' and s['en'] and s['en']['lyrics'] else sp(s)
     def ttl(s): return s['en']['title'] if l=='en' and s['en'] and s['en']['lyrics'] else s['title']
     pn='<div class="pn">'+(f'<a href="{tgt(pv)}">← {E(ttl(pv))}</a>' if pv else '<span></span>')+(f'<a href="{tgt(nx)}">{E(ttl(nx))} →</a>' if nx else '<span></span>')+'</div>'
     cb=crumbs([(tr(l,'Главная','Home'),'/'),(tr(l,'Песни','Songs'),'/songs/'),(a['name'],f'/albums/{a["slug"]}/'),(x['title'],None)])
-    body=cb+f'''<section style="padding-top:20px"><div class="wrap"><div class="song-head">{pic}<div><p class="eyebrow">{tr(l,"Песня","Song")} · <a href="/albums/{a["slug"]}/">{E(a["name"])}</a> · {a["year"]}</p><h1>{E(x["title"])}</h1><p class="lead">{E(x["desc"]) if l=="ru" else E(desc.split("). ")[0]+").")}</p><p>{"".join(f'<span class="tag">{g}</span>' for g in x["genres"])}</p>{audio}{langsw}</div></div>
+    body=cb+f'''<section style="padding-top:20px"><div class="wrap"><div class="song-head">{pic}<div><p class="eyebrow">{tr(l,"Песня","Song")} · <a href="/albums/{a["slug"]}/">{E(a["name"])}</a> · {a["year"]}</p><h1>{E(x["title"])}</h1><p class="lead">{E(x["desc"]) if l=="ru" else E(desc.split("). ")[0]+").")}</p><p>{"".join(f'<span class="tag">{g}</span>' for g in x["genres"])}</p>{cred}{audio}{langsw}</div></div>
 {ytb}<h2 style="margin-top:40px">{tr(l,"Текст","Lyrics")}</h2><div class="lyrics" lang="{l}">{stan}</div>
 <div class="note" style="margin-top:32px"><h2 style="font-size:24px">{tr(l,"Хотите исполнить эту песню?","Want to perform this song?")}</h2><p>{tr(l,"Петь песни PurrRock можно свободно — с указанием авторов. Нужен минус или аккорды? Напишите нам.","You are welcome to sing PurrRock songs — just credit the authors. Need a backing track or chords? Write to us.")}</p><a class="btn" href="mailto:{EMAIL}?subject={E(x["title"])}">{tr(l,"Написать авторам","Contact the authors")}</a> <a class="btn o" href="/sing/">{tr(l,"Подробнее","Details")}</a></div>{pn}</div></section>'''
     rec={"@type":"MusicRecording","@id":BASE+path+"#song","name":x['title'],"url":BASE+path,"inLanguage":l,"description":desc,"genre":x['genres'],"byArtist":{"@id":BAND_ID},"inAlbum":{"@type":"MusicAlbum","name":a['name'],"url":f"{BASE}/albums/{a['slug']}/"},"datePublished":a['year'],"lyrics":{"@type":"CreativeWork","inLanguage":l,"text":"\n\n".join(x['lyrics'])}}
     if ogp(x)!='/img/og-image.jpg': rec["image"]=BASE+ogp(x)
+    comp={**({'lyricist':persons(lb)} if persons(lb) else {}),**({'composer':persons(mb)} if persons(mb) else {})}
+    if comp: rec['recordingOf']={"@type":"MusicComposition","name":ru['title'],**comp}
     vid=[{"@type":"VideoObject","name":x['title']+(' — клип' if l=='ru' else ' — video'),"description":desc,"thumbnailUrl":f"https://i.ytimg.com/vi/{ytid}/hqdefault.jpg","uploadDate":x['yt_date'],"embedUrl":f"https://www.youtube.com/embed/{ytid}","contentUrl":f"https://www.youtube.com/watch?v={ytid}"}] if ytid and x.get('yt_date') else []
     if x['mp3']: rec["audio"]={"@type":"AudioObject","name":x['title'],"contentUrl":f"{BASE}/music/{slug}.mp3","encodingFormat":"audio/mpeg"}
     if pair: rec["translationOfWork" if l=='en' else "workTranslation"]={"@id":BASE+sp(pair)+"#song"}
@@ -201,14 +208,13 @@ write('/sing/',page('/sing/','Исполнителям: как спеть пес
 
 # ---------- about ----------
 faq=[('Кто такие PurrRock?','PurrRock — виртуальная рок-группа двух котов, Ниппеля (Nibble) и Пупса (Pips). Группа исполняет авторские песни: рок, хип-хоп, романс и баллады.'),
-('Кто автор песен?','Основной автор проекта — Vasil Litvin. Мария Протасова — автор нескольких текстов песен.'),
 ('Можно ли исполнять песни PurrRock?','Да. Петь песни можно свободно, с указанием авторов. Для официального выпуска на стримингах нужно обсудить права — напишите на '+EMAIL+'.'),
 ('Где слушать PurrRock?','На сайте у каждой песни есть плеер, а также на Яндекс Музыке, Spotify, VK Музыке, YouTube и SoundCloud.'),
 ('Какие у группы альбомы?','«Hero Cats» (2024), «Песни из шкафа» (2025), «Диорама» (2025) и «Ультрафиолетовый альбом» (2026, в процессе создания).')]
 cb=crumbs([('Главная','/'),('О группе',None)])
 body=cb+f'''<section style="padding-top:28px"><div class="wrap"><div class="hero"><div><h1>О группе PurrRock</h1><p class="lead">Истории в шести струнах и одном мурчании. Виртуальная рок-банда из двух котов играет всё, что мурчит в душе.</p></div><div class="frame">{img('about','Ниппель и Пупс — коты группы PurrRock')}</div></div>
 <div class="grid wide" style="margin-top:40px"><div class="card"><h3>Ниппель (Nibble)</h3><p>Серебристый Нибелунг с зелёными глазами. Серьёзный, мудрый и рассудительный ветеран сцены.</p></div><div class="card"><h3>Пупс (Pips)</h3><p>Кот окраса такседо с жёлтыми глазами. Шустрый, весёлый, шаловливый и полный энергии.</p></div></div>
-<div class="prose"><h2>Альбомы</h2><ul>{''.join(f'<li><a href="/albums/{a["slug"]}/">{E(a["name"])}</a> ({a["year"]}) — {E(a["desc"])}</li>' for a in albums)}</ul><h2>Авторы</h2><p>Vasil Litvin — основной автор проекта. Мария Протасова — автор нескольких текстов песен.</p><h2>Частые вопросы</h2>{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq)}<h2>Контакты</h2><p>Почта: <a href="mailto:{EMAIL}">{EMAIL}</a>. Поддержать проект: <a href="https://boosty.to/2kota" rel="noopener" target="_blank">Boosty</a>.</p></div></div></section>'''
+<div class="prose"><h2>Альбомы</h2><ul>{''.join(f'<li><a href="/albums/{a["slug"]}/">{E(a["name"])}</a> ({a["year"]}) — {E(a["desc"])}</li>' for a in albums)}</ul><h2>Частые вопросы</h2>{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq)}<h2>Контакты</h2><p>Почта: <a href="mailto:{EMAIL}">{EMAIL}</a>. Поддержать проект: <a href="https://boosty.to/2kota" rel="noopener" target="_blank">Boosty</a>.</p></div></div></section>'''
 write('/about/',page('/about/','О группе PurrRock: коты Ниппель и Пупс, альбомы, вопросы','PurrRock — виртуальная рок-группа двух котов: Ниппель и Пупс. Альбомы, авторы, где слушать, можно ли исполнять песни — ответы на частые вопросы.',body,og='/img/og-image.jpg',graph=[BAND_LD,{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]},bc_ld([('Главная','/'),('О группе','/about/')])],cur='about'))
 
 # ---------- 404, lite, proza ----------
