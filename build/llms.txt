@@ -1,0 +1,65 @@
+# PurrRock
+
+> PurrRock — виртуальная рок-группа двух котов (Ниппель и Пупс). Авторские песни: рок, хип-хоп, романс, баллады. Песни можно исполнять с указанием авторов. Основной автор — Vasil Litvin, часть текстов — Мария Протасова.
+
+## Разделы
+- [Каталог песен](https://purrrock.github.io/songs/): все песни с текстами и аудио
+- [Исполнителям](https://purrrock.github.io/sing/): как спеть песни, минусы, аккорды, права
+- [О группе](https://purrrock.github.io/about/): участники, альбомы, частые вопросы
+
+## Альбомы
+- [Ультрафиолетовый альбом (2026)](https://purrrock.github.io/albums/ultrafiolet/): Альбом наполняется.
+- [Диорама (2025)](https://purrrock.github.io/albums/diorama/): Каждая песня — это диорама, где коты наблюдают за драмами людей и вещей.
+- [Песни из шкафа (2025)](https://purrrock.github.io/albums/pesni-iz-shkafa/): Альбом забытых песен, ждавших своего часа. Меньше котов, больше боли, света и иронии.
+- [Hero Cats (2024)](https://purrrock.github.io/albums/hero-cats/): Песни о мире, увиденном глазами поющих котов. Коты лишь дают голос историям людей.
+
+## Песни
+- [Утконосы](https://purrrock.github.io/lyrics/platypus.html) — Ультрафиолетовый альбом
+- [Ночная смена](https://purrrock.github.io/lyrics/smena.html) — Ультрафиолетовый альбом
+- [Ультрафиолетово](https://purrrock.github.io/lyrics/uv.html) — Ультрафиолетовый альбом
+- [Саранск, стоянка 5 минут](https://purrrock.github.io/lyrics/saransk.html) — Ультрафиолетовый альбом
+- [По Коту!](https://purrrock.github.io/lyrics/vsemkota.html) — Ультрафиолетовый альбом
+- [Портретист](https://purrrock.github.io/lyrics/portret.html) — Ультрафиолетовый альбом
+- [Ваянг](https://purrrock.github.io/lyrics/wayang.html) — Диорама
+- [Gata Murria](https://purrrock.github.io/lyrics/gata.html) — Диорама
+- [Дао тунца](https://purrrock.github.io/lyrics/dao.html) — Диорама
+- [Король картонного замка](https://purrrock.github.io/lyrics/korol.html) — Диорама
+- [The Cardboard Castle King](https://purrrock.github.io/lyrics/korol_en.html) — Диорама (EN)
+- [Девятая](https://purrrock.github.io/lyrics/devyataya.html) — Диорама
+- [Мех vs Tech](https://purrrock.github.io/lyrics/meh.html) — Диорама
+- [Блюз затерянной мыши](https://purrrock.github.io/lyrics/bluz.html) — Диорама
+- [Баллада о Диком озере](https://purrrock.github.io/lyrics/ballada.html) — Диорама
+- [Спасибо вам](https://purrrock.github.io/lyrics/spasibo.html) — Песни из шкафа
+- [Вальс бесконечности](https://purrrock.github.io/lyrics/vals.html) — Песни из шкафа
+- [Waltz of Infinity](https://purrrock.github.io/lyrics/vals_en.html) — Песни из шкафа (EN)
+- [Я тот, кто сидит в шкафу](https://purrrock.github.io/lyrics/ya.html) — Песни из шкафа
+- [Зимний блюз](https://purrrock.github.io/lyrics/zimniy.html) — Песни из шкафа
+- [Инфоцыганская](https://purrrock.github.io/lyrics/infotsyganskaya.html) — Песни из шкафа
+- [Феникс](https://purrrock.github.io/lyrics/feniks.html) — Песни из шкафа
+- [Тамара](https://purrrock.github.io/lyrics/tamara.html) — Песни из шкафа
+- [Костяные рыбы](https://purrrock.github.io/lyrics/kostyanye.html) — Песни из шкафа
+- [Abyss Fish](https://purrrock.github.io/lyrics/abyss.html) — Песни из шкафа (EN)
+- [Железный Дед](https://purrrock.github.io/lyrics/zheleznyy.html) — Песни из шкафа
+- [Iron Elder](https://purrrock.github.io/lyrics/iron.html) — Песни из шкафа (EN)
+- [Мигрант](https://purrrock.github.io/lyrics/migrant.html) — Hero Cats
+- [Migrant](https://purrrock.github.io/lyrics/migrant_en.html) — Hero Cats (EN)
+- [Коты на колёсах](https://purrrock.github.io/lyrics/koty.html) — Hero Cats
+- [Cats on the Wheels](https://purrrock.github.io/lyrics/cats.html) — Hero Cats (EN)
+- [Тревел-блогер](https://purrrock.github.io/lyrics/trevel.html) — Hero Cats
+- [Travel Blogger](https://purrrock.github.io/lyrics/travel.html) — Hero Cats (EN)
+- [Беседа на подоконнике](https://purrrock.github.io/lyrics/beseda.html) — Hero Cats
+- [Windowsill Reflections](https://purrrock.github.io/lyrics/windowsill.html) — Hero Cats (EN)
+- [Коты-квадроберы](https://purrrock.github.io/lyrics/koty-kvadrobery.html) — Hero Cats
+- [Новогодний мур-мюр](https://purrrock.github.io/lyrics/novogodniy.html) — Hero Cats
+- [Какова Цена?](https://purrrock.github.io/lyrics/kakova.html) — Hero Cats
+- [Who Pays the Price?](https://purrrock.github.io/lyrics/who.html) — Hero Cats (EN)
+- [Новые игры](https://purrrock.github.io/lyrics/novye.html) — Hero Cats
+
+## Контакты
+- Почта: purrrock@gmail.com
+- Яндекс Музыка: https://music.yandex.com/artist/23873743
+- Spotify: https://open.spotify.com/artist/3oxWS8AC7x4Jl6mYJKr8pE
+- VK Музыка: https://vk.com/purrrock
+- YouTube: https://www.youtube.com/@PurrRock/videos
+- SoundCloud: https://soundcloud.com/purrrock
+- Instagram: https://www.instagram.com/purrrock/
